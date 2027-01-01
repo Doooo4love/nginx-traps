@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nginx-traps"
+version = "0.1.0"
+description = "Scan nginx config files for traps: if is evil, add_header inheritance dropping security headers, alias trailing-slash path traversal, proxy_pass URI prefix stripping, weak TLS protocols and ciphers, auth_basic without TLS, stub_status left public, PHP path-info execution"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+nginx-traps = "nginx_traps.cli:main"
+
+[tool.setuptools]
+packages = ["nginx_traps"]
